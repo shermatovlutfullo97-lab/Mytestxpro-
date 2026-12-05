@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: mytestxpro-premium
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    disk:
+      name: mytestxpro-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DATABASE_PATH
+        value: data/mytestxpro.sqlite3
+      - key: ARCHIVE_DIR
+        value: data/archive
